@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004919-1B24-NonchordalBiconnectedGraphWithRealRootedCliquePolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple undirected graph $G$ that is biconnected, is nonchordal, contains no clique on five vertices, and has a real-rooted ordinary clique polynomial? In other words, for this graph every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ must satisfy $z\\in\\mathbb{R}$.",
+          "title": "Can a biconnected nonchordal graph without a five-vertex clique have a real-rooted clique polynomial?",
+          "value": "The question asks whether real-rootedness of the ordinary clique polynomial can occur in a biconnected graph with an induced cycle of length at least four and no five-vertex clique."
+        },
+        "zh": {
+          "statement": "是否存在一个有限简单无向图 $G$，使得它是二连通的、非弦的、不含五顶点团，且其普通团多项式的所有复零点都是实数？也就是说，对该图，若 $z\\in\\mathbb{C}$ 且 $C(G,z)=0$，则 $z\\in\\mathbb{R}$。",
+          "title": "无五顶点团的二连通非弦图能否具有全为实根的团多项式？",
+          "value": "本题考察普通团多项式全为实根的性质，能否出现在含长度至少为四的诱导圈且无五顶点团的二连通图中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section Four, Question Four dot One, on page Five.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed the question after Proposition Three dot Five. The wheel with an added diagonal described after the question is chordal. The four-cycle gives an affirmative answer by direct clique counting.",
+        "revision": "71854e3bfee08043b98d525d8d4aa6cd1ce22773",
+        "sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193"
+      },
+      "state": "preparing",
+      "target_digest": "f426e9d8d931e8a311f8274f0c534cb27667d62ba7133e00894c13a83a1e83ec"
+    }
+  }
 }
