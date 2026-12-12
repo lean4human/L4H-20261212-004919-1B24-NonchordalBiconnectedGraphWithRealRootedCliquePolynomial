@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient domain includes every finite size. The minimum vertex count and the induced cycle condition exclude all sizes below four from being witnesses.",
+      "clause": "graph-existence",
+      "conclusion": "The proposition is true precisely when at least one finite simple undirected graph satisfies the graph and polynomial conditions together.",
+      "definitions": "A simple graph has symmetric irreflexive adjacency. A graph on a finite vertex set can be relabelled by the finite type of indices of the same size.",
+      "dependencies": "This encoding uses natural numbers and finite indices from Mathlib. The local adjacency decision instance applies classical decidability to each adjacency proposition.",
+      "hypotheses": "All graph restrictions are conjoined on the one chosen graph. The root condition uses the very same graph.",
+      "nonvacuity": "An existential statement requires an actual witness. A graph with a four-vertex cycle as its entire edge set gives a concrete candidate satisfying the graph conditions.",
+      "quantifiers": "The source asks for one graph. The Lean proposition jointly quantifies existentially over its natural number of vertices and a graph on that many vertices.",
+      "scope_and_credit": "This is the existential Question Four dot One in the first arXiv version by Hossein Teimoori Faal. The separately numbered conjecture addresses a universal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound excludes graphs of order zero, one, and two. A graph of order three still has to satisfy connectivity after each of its three deletions.",
+      "clause": "vertex-biconnectivity",
+      "conclusion": "The three conjoined requirements express the standard vertex interpretation of the source's two-connected condition.",
+      "definitions": "Vertex biconnectivity is expressed by at least three vertices, connectivity, and connectivity after arbitrary single-vertex deletion.",
+      "dependencies": "Mathlib supplies the connectivity predicate and induced subgraph operation. The complement of a singleton specifies the remaining vertex set.",
+      "hypotheses": "During each deletion the induced graph keeps every vertex other than the deleted vertex and retains all adjacency between the surviving vertices.",
+      "nonvacuity": "Deletion from the four-cycle leaves a connected path on three vertices, so the vertex-deletion requirement is satisfiable.",
+      "quantifiers": "The deletion condition ranges over every vertex of the same witness graph. The order and connectivity conditions apply to that graph before any deletion.",
+      "scope_and_credit": "Faal uses two-connected in Question Four dot One. The frozen text states the standard vertex-deletion convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length four is allowed. Triangles lie outside the quantified lengths. An extra edge between nonsuccessive positions invalidates that particular cycle labelling.",
+      "clause": "nonchordality",
+      "conclusion": "The witness graph contains a cycle of length at least four with no chord, which is the negation of the paper's chordality condition.",
+      "definitions": "An injective cyclic labelling gives distinct vertices. Adjacency in their induced subgraph agrees exactly with either direction of cyclic successor.",
+      "dependencies": "This condition uses finite indices, injectivity, natural number remainder, and adjacency in the original graph.",
+      "hypotheses": "The cycle length is at least four. Taking the successor modulo the length includes adjacency across the end of the chosen labelling.",
+      "nonvacuity": "The four-cycle itself realises the least permitted length, with exactly the edges specified by cyclic successor.",
+      "quantifiers": "The length and cyclic vertex labelling are existential. The adjacency equivalence is checked universally for each pair of cycle indices.",
+      "scope_and_credit": "Section Two gives Faal's definition of chordality. The extra edge on the outer ring of the wheel described after the question is a chord.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction holds automatically on graphs of order below five, provided the separate size and cycle requirements on witnesses are met.",
+      "clause": "five-clique-exclusion",
+      "conclusion": "The clause matches the five-vertex clique restriction and permits four-vertex cliques when the other conditions hold.",
+      "definitions": "Mathlib's five-clique-free predicate excludes a clique with exactly five vertices. Any larger clique would contain a five-vertex subclique.",
+      "dependencies": "The correspondence uses Mathlib's clique-free predicate, whose parameter specifies the number of vertices in the forbidden clique.",
+      "hypotheses": "The exclusion concerns edges in the chosen simple graph and applies simultaneously with the induced-cycle and vertex-connectivity requirements.",
+      "nonvacuity": "The four-cycle satisfies the restriction, so exclusion of five-vertex cliques is compatible with the required cycle and connectivity.",
+      "quantifiers": "The restriction prohibits every five-element set of mutually adjacent vertices in the same existentially chosen graph.",
+      "scope_and_credit": "Question Four dot One uses the five-vertex threshold. Conjecture Four dot One separately uses a four-vertex threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes size zero and the entire vertex count. A clique of largest size contributes at its actual degree even when many trailing sizes have count zero.",
+      "clause": "ordinary-clique-polynomial",
+      "conclusion": "The sum through the vertex count equals the sum through the largest clique size in Equation Two dot One, since all coefficients beyond that size are zero.",
+      "definitions": "Each coefficient is the integer cast of the cardinality of a clique finset, and the degree of its monomial is the size of the cliques counted.",
+      "dependencies": "Mathlib supplies finite clique counting, finite sums, and polynomial constants and powers. The integer coefficients embed canonically into the complex numbers.",
+      "hypotheses": "The finite vertex type and the local adjacency decision instance allow enumeration. The empty vertex subset contributes exactly one constant term.",
+      "nonvacuity": "The constant coefficient is one, which ensures the polynomial is nonzero. The graph's vertices already give a positive linear coefficient.",
+      "quantifiers": "For every nonnegative size in the finite summation, the coefficient counts all cliques of that size in the fixed witness graph.",
+      "scope_and_credit": "Section Two, Equation Two dot One, supplies Faal's ordinary clique polynomial and explicitly counts the empty clique once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated zero is allowed because reality is checked for each zero without a restriction on multiplicity.",
+      "clause": "every-complex-zero-real",
+      "conclusion": "The condition requires every complex zero to be real, giving the positive existential assertion asked by the paper.",
+      "definitions": "A complex number belongs to the embedded real line precisely when its imaginary part is zero. Polynomial evaluation uses the integer-to-complex algebra map.",
+      "dependencies": "This uses Mathlib's algebraic polynomial evaluation and the imaginary-part projection on complex numbers.",
+      "hypotheses": "A complex number enters the root implication when evaluating the graph's ordinary clique polynomial at that point gives zero.",
+      "nonvacuity": "The four-cycle gives a nonconstant quadratic with one real zero of multiplicity two, providing a concrete instance of the root condition.",
+      "quantifiers": "Every complex number is quantified within the choice of the witness graph. Evaluation at a zero implies membership in the real line.",
+      "scope_and_credit": "Faal defines a clique root as a real zero on page Three and asks for a graph with only clique roots on page Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "532b46fd8d23255c36b2817d47552eadcd1a9d92ecace661e16f049efdcc578e",
+  "repository": "lean4human/L4H-20261212-004919-1B24-NonchordalBiconnectedGraphWithRealRootedCliquePolynomial",
+  "reviewer_operation": "site-review-DnU6d-TjrnUYQAawFjn6jPxRXx_KjsE-jvpITkWDCxg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full existential question on page Five and its definitions in Section Two are covered. The clauses account for the graph domain and the existential direction, vertex biconnectivity, absence of chordality, the forbidden five-vertex clique, the ordinary clique polynomial including the empty clique, and the universal condition on complex zeros of the chosen graph. The printed wheel is chordal. The independent four-cycle calculation supports the affirmative direction, while the fixed Trureturing refutation concerns the separately numbered universal conjecture.",
+  "source_digest": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193",
+  "target_id": "proposition"
+}
