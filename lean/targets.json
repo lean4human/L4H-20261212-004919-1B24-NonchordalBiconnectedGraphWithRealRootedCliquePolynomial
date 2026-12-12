@@ -24,6 +24,30 @@
           "value": "本题考察普通团多项式全为实根的性质，能否出现在含长度至少为四的诱导圈且无五顶点团的二连通图中。"
         }
       },
+      "review": {
+        "boundary_cases": "The vertex-deletion definition starts at three vertices. The induced-cycle condition forces at least four. The empty clique contributes the constant one, and multiple roots are allowed.",
+        "correspondence": {
+          "conclusion": "For the chosen graph, each complex zero of the ordinary clique polynomial belongs to the embedded real line.",
+          "correspondence": "Finite indices represent arbitrary finite vertex sets. The summation ends at the vertex count and all clique counts after the maximum clique size are zero. Imaginary part zero expresses a real complex number.",
+          "definitions": "Section Two gives finite simple undirected graphs, cliques, chordality, the ordinary clique polynomial, and clique roots. The standard vertex-deletion definition supplies the two-connected convention.",
+          "hypotheses": "The finite graph must be vertex-biconnected, contain an induced cycle of length at least four, and contain no clique of five vertices.",
+          "reviewer": "site-review-DnU6d-TjrnUYQAawFjn6jPxRXx_KjsE-jvpITkWDCxg",
+          "scope": "The proposition covers the full independent Question Four dot One in Section Four. Conjectures Four dot One through Four dot Three and Question Four dot Two are separate claims.",
+          "source_statement": "On page Five Faal asks whether any two-connected nonchordal graph with no five-vertex clique can have only clique roots. The target makes precisely that existential assertion."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, induced graphs, finite clique counts, polynomials, and complex numbers. The fixed external paper supplies the question and its mathematical definitions.",
+        "domains": "The graph is finite with symmetric irreflexive adjacency. Clique counts give integer coefficients, and the zero quantifier ranges over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "d7c105d32bd704b12b224a088591dd57dad805eb6ed7d104bfdc0dd6aecd6985",
+          "owner_pull_request": 1,
+          "proposal_sha256": "532b46fd8d23255c36b2817d47552eadcd1a9d92ecace661e16f049efdcc578e"
+        },
+        "nonvacuity": "The four-cycle stays connected after each vertex deletion and has no chord or five-vertex clique. Its vertices and edges give a quadratic with a repeated real zero.",
+        "preparer": "site-publication-71854e3bfee08043b98d525d8d4aa6cd1ce22773",
+        "reviewer": "site-review-DnU6d-TjrnUYQAawFjn6jPxRXx_KjsE-jvpITkWDCxg",
+        "source_sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193",
+        "target_digest": "f426e9d8d931e8a311f8274f0c534cb27667d62ba7133e00894c13a83a1e83ec"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "71854e3bfee08043b98d525d8d4aa6cd1ce22773",
         "sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f426e9d8d931e8a311f8274f0c534cb27667d62ba7133e00894c13a83a1e83ec"
     }
   }

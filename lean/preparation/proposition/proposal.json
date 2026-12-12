@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple undirected graph $G$",
+      "id": "graph-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    letI : DecidableRel G.Adj := fun _ _ => Classical.propDecidable _",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is biconnected if it has at least three vertices, is connected, and remains connected after any one vertex is deleted.",
+      "id": "vertex-biconnectivity",
+      "lean_fragment": "    3 ≤ n ∧\n      G.Connected ∧\n      (∀ v : Fin n, (G.induce {u : Fin n | u ≠ v}).Connected) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is nonchordal if it contains an induced cycle of length at least four.",
+      "id": "nonchordality",
+      "lean_fragment": "      (∃ (k : ℕ) (cycleVertices : Fin k → Fin n),\n        4 ≤ k ∧\n          Function.Injective cycleVertices ∧\n          ∀ i j : Fin k,\n            G.Adj (cycleVertices i) (cycleVertices j) ↔\n              ((i.val + 1) % k = j.val ∨ (j.val + 1) % k = i.val)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains no clique on five vertices",
+      "id": "five-clique-exclusion",
+      "lean_fragment": "      G.CliqueFree 5 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k$, let $c_k(G)$ count the $k$-element sets of pairwise adjacent vertices, with $c_0(G)=1$. The ordinary clique polynomial is\n$$C(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k,$$\nwhere $\\omega(G)$ is the size of a largest clique.",
+      "id": "ordinary-clique-polynomial",
+      "lean_fragment": "          (Finset.sum (Finset.range (n + 1)) (fun k =>\n            Polynomial.C (↑(G.cliqueFinset k).card : ℤ) * Polynomial.X ^ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, for this graph every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ must satisfy $z\\in\\mathbb{R}$.",
+      "id": "every-complex-zero-real",
+      "lean_fragment": "      ∀ z : ℂ,\n        Polynomial.aeval z\n          (Finset.sum (Finset.range (n + 1)) (fun k =>\n            Polynomial.C (↑(G.cliqueFinset k).card : ℤ) * Polynomial.X ^ k)) = 0 →\n        z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71854e3bfee08043b98d525d8d4aa6cd1ce22773",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence of a finite graph with these properties and checks all complex zeros of its polynomial. Counting the cliques of the four-cycle gives a quadratic with one repeated real zero.",
+      "credit": "Hossein Teimoori Faal posed Question Four dot One in the 2021 preprint after Proposition Three dot Five. The wheel with the added edge described after the question is chordal. The four-cycle provides a witness by direct clique counting.",
+      "motivation": "The question asks whether the ordinary clique polynomial can have all its zeros real when the graph is biconnected, contains an induced cycle of length at least four, and contains no clique on five vertices.",
+      "statement": "Does there exist a finite simple undirected graph $G$ that is biconnected, is nonchordal, contains no clique on five vertices, and has a real-rooted ordinary clique polynomial? In other words, for this graph every $z\\in\\mathbb{C}$ satisfying $C(G,z)=0$ must satisfy $z\\in\\mathbb{R}$.",
+      "title": "Can a biconnected nonchordal graph without a five-vertex clique have a real-rooted clique polynomial?"
+    },
+    "zh": {
+      "contribution": "冻结命题断言存在满足这些图论条件的有限简单无向图，并要求其团多项式的每个复零点都是实数。直接数出四环的团，可得到只有一个二重实零点的二次多项式。",
+      "credit": "Hossein Teimoori Faal 在二〇二一年预印本第一版的命题三点五之后提出问题四点一。题后所述的轮图加边后是弦图。直接计算四环的团数可给出肯定答案。",
+      "motivation": "本题考察普通团多项式的所有零点均为实数这一性质，能否出现在含有长度至少为四的诱导圈、且不含五顶点团的二连通图中。",
+      "statement": "是否存在一个有限简单无向图 $G$，使得它是二连通的、非弦的、不含五顶点团，且其普通团多项式的所有复零点都是实数？也就是说，对该图，若 $z\\in\\mathbb{C}$ 且 $C(G,z)=0$，则 $z\\in\\mathbb{R}$。",
+      "title": "无五顶点团的二连通非弦图能否具有全为实根的团多项式？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004919-1B24-NonchordalBiconnectedGraphWithRealRootedCliquePolynomial",
+  "review_scope": {
+    "boundary_cases": "The vertex-deletion definition starts at three vertices. The induced-cycle condition forces at least four. The empty clique contributes the constant one, and multiple roots are allowed.",
+    "correspondence": {
+      "conclusion": "For the chosen graph, each complex zero of the ordinary clique polynomial belongs to the embedded real line.",
+      "correspondence": "Finite indices represent arbitrary finite vertex sets. The summation ends at the vertex count and all clique counts after the maximum clique size are zero. Imaginary part zero expresses a real complex number.",
+      "definitions": "Section Two gives finite simple undirected graphs, cliques, chordality, the ordinary clique polynomial, and clique roots. The standard vertex-deletion definition supplies the two-connected convention.",
+      "hypotheses": "The finite graph must be vertex-biconnected, contain an induced cycle of length at least four, and contain no clique of five vertices.",
+      "reviewer": "site-review-DnU6d-TjrnUYQAawFjn6jPxRXx_KjsE-jvpITkWDCxg",
+      "scope": "The proposition covers the full independent Question Four dot One in Section Four. Conjectures Four dot One through Four dot Three and Question Four dot Two are separate claims.",
+      "source_statement": "On page Five Faal asks whether any two-connected nonchordal graph with no five-vertex clique can have only clique roots. The target makes precisely that existential assertion."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, induced graphs, finite clique counts, polynomials, and complex numbers. The fixed external paper supplies the question and its mathematical definitions.",
+    "domains": "The graph is finite with symmetric irreflexive adjacency. Clique counts give integer coefficients, and the zero quantifier ranges over all complex numbers.",
+    "nonvacuity": "The four-cycle stays connected after each vertex deletion and has no chord or five-vertex clique. Its vertices and edges give a quadratic with a repeated real zero.",
+    "preparer": "site-publication-71854e3bfee08043b98d525d8d4aa6cd1ce22773",
+    "reviewer": "site-review-DnU6d-TjrnUYQAawFjn6jPxRXx_KjsE-jvpITkWDCxg",
+    "source_sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193",
+    "target_digest": "f426e9d8d931e8a311f8274f0c534cb27667d62ba7133e00894c13a83a1e83ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section Four, Question Four dot One, on page Five.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed the question after Proposition Three dot Five. The wheel with an added diagonal described after the question is chordal. The four-cycle gives an affirmative answer by direct clique counting.",
+    "revision": "71854e3bfee08043b98d525d8d4aa6cd1ce22773",
+    "sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193"
+  },
+  "source_digest": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193",
+  "sources": {
+    "README.md": {
+      "sha256": "cf9f2578664b6aa025f7dec4182a80854ee1f6985402e47224aaa81d89212193"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    letI : DecidableRel G.Adj := fun _ _ => Classical.propDecidable _\n    3 ≤ n ∧\n      G.Connected ∧\n      (∀ v : Fin n, (G.induce {u : Fin n | u ≠ v}).Connected) ∧\n      (∃ (k : ℕ) (cycleVertices : Fin k → Fin n),\n        4 ≤ k ∧\n          Function.Injective cycleVertices ∧\n          ∀ i j : Fin k,\n            G.Adj (cycleVertices i) (cycleVertices j) ↔\n              ((i.val + 1) % k = j.val ∨ (j.val + 1) % k = i.val)) ∧\n      G.CliqueFree 5 ∧\n      ∀ z : ℂ,\n        Polynomial.aeval z\n          (Finset.sum (Finset.range (n + 1)) (fun k =>\n            Polynomial.C (↑(G.cliqueFinset k).card : ℤ) * Polynomial.X ^ k)) = 0 →\n        z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "f426e9d8d931e8a311f8274f0c534cb27667d62ba7133e00894c13a83a1e83ec"
+  },
+  "target_id": "proposition"
+}
